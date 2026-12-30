@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c0d10;
+  --color-panel: #14161c;
+  --color-line: #262a34;
+  --color-muted: #a2a8b8;
+  --color-accent: #9d8cff;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-bg); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-5xl px-5; }
+  .card { @apply rounded-xl border border-line bg-panel p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2.5 text-sm font-medium transition hover:border-accent; }
+  .btn-primary { @apply border-accent bg-accent text-bg hover:opacity-90; }
+  .btn-off { @apply cursor-not-allowed opacity-50 hover:border-line; }
+  .field { @apply w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
